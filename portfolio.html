@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savanna - Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --primary: #38BDF8;
+    --primary-light: #7DD3FC;
+    --primary-bg: rgba(56,189,248,0.1);
+    --primary-border: rgba(56,189,248,0.25);
+    --accent: #A78BFA;
+    --accent-bg: rgba(167,139,250,0.1);
+    --green: #34D399;
+    --green-bg: rgba(52,211,153,0.1);
+    --green-border: rgba(52,211,153,0.25);
+    --orange: #FBBF24;
+    --orange-bg: rgba(251,191,36,0.1);
+    --red: #F87171;
+    --bg: #0F172A;
+    --bg-soft: #1E293B;
+    --bg-muted: #334155;
+    --text: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-tertiary: #64748B;
+    --border: #334155;
+    --border-strong: #475569;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.5);
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans KR', 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15,23,42,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    height: 56px;
+    display: flex; align-items: center;
+    padding: 0 48px;
+  }
+  nav .brand {
+    font-family: 'Inter'; font-weight: 800; font-size: 1.05rem;
+    color: var(--primary); margin-right: auto; letter-spacing: -0.3px;
+  }
+  nav a {
+    color: var(--text-secondary); text-decoration: none;
+    font-size: 0.82rem; font-weight: 500; margin-left: 28px;
+    transition: color 0.15s;
+  }
+  nav a:hover { color: var(--text); }
+
+  /* ── Section ── */
+  .section {
+    max-width: 1120px; margin: 0 auto;
+    padding: 100px 40px 80px;
+  }
+  .section-label {
+    font-family: 'Inter'; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--primary); margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: 2rem; font-weight: 800; line-height: 1.35;
+    color: var(--text); margin-bottom: 12px; letter-spacing: -0.5px;
+  }
+  .section-desc {
+    font-size: 0.95rem; color: var(--text-secondary);
+    max-width: 640px; line-height: 1.85;
+  }
+  .divider {
+    width: 40px; height: 3px; background: var(--primary);
+    border-radius: 2px; margin: 20px 0;
+  }
+  .full-divider {
+    border: none; border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 80px 40px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(56,189,248,0.08) 0%, transparent 60%), var(--bg);
+  }
+  .hero-logo { height: 72px; margin-bottom: 28px; }
+  .hero h1 {
+    font-family: 'Inter'; font-size: 3.8rem; font-weight: 900;
+    color: var(--text); letter-spacing: -1.5px; margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--primary); }
+  .hero-sub {
+    font-size: 1.2rem; font-weight: 400;
+    color: var(--text-secondary); margin-bottom: 40px;
+  }
+  .hero-tags {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    justify-content: center; margin-bottom: 48px;
+  }
+  .hero-tag {
+    padding: 6px 16px; border: 1px solid var(--border);
+    border-radius: 999px; font-size: 0.8rem; font-weight: 500;
+    color: var(--text-secondary); background: var(--bg);
+  }
+  .hero-meta {
+    display: flex; gap: 56px; font-size: 0.88rem;
+    color: var(--text-tertiary);
+  }
+  .hero-meta strong {
+    display: block; color: var(--text);
+    font-size: 0.95rem; margin-bottom: 2px;
+  }
+
+  /* ── Grid helpers ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+  }
+  .card h4 {
+    font-size: 0.95rem; font-weight: 700;
+    margin-bottom: 10px; color: var(--text);
+  }
+  .card p, .card li {
+    font-size: 0.85rem; color: var(--text-secondary); line-height: 1.8;
+  }
+  .card ul { list-style: none; padding: 0; margin-top: 10px; }
+  .card li {
+    padding: 5px 0 5px 18px; position: relative;
+  }
+  .card li::before {
+    content: ''; position: absolute; left: 0; top: 13px;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--primary);
+  }
+
+  .card-wide { grid-column: 1 / -1; }
+
+  /* ── Stat cards ── */
+  .stat {
+    text-align: center; padding: 24px 16px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .stat .num {
+    font-family: 'Inter'; font-size: 2rem; font-weight: 800;
+    color: var(--primary); line-height: 1;
+  }
+  .stat .unit {
+    font-size: 0.75rem; color: var(--text-tertiary);
+    margin-top: 2px;
+  }
+  .stat .desc {
+    font-size: 0.78rem; color: var(--text-secondary);
+    margin-top: 10px; line-height: 1.5;
+  }
+
+  /* ── Badges ── */
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 5px;
+    font-size: 0.65rem; font-weight: 700;
+    font-family: 'Inter'; text-transform: uppercase;
+    vertical-align: middle; margin-left: 6px;
+  }
+  .badge-rust { background: rgba(222,107,54,0.15); color: #FB923C; }
+  .badge-grpc { background: rgba(167,139,250,0.15); color: #A78BFA; }
+  .badge-ts   { background: rgba(56,189,248,0.15); color: #7DD3FC; }
+  .badge-perf { background: rgba(52,211,153,0.15); color: #34D399; }
+
+  /* ── Code ── */
+  .code {
+    background: #0D1117; border: 1px solid #21262D;
+    border-radius: 8px; padding: 16px 20px; margin-top: 14px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+    line-height: 1.75; color: #C9D1D9; overflow-x: auto;
+    white-space: pre;
+  }
+  .code .kw { color: #FF7B72; font-weight: 600; }
+  .code .fn { color: #D2A8FF; }
+  .code .cm { color: #8B949E; }
+  .code .ty { color: #79C0FF; }
+  .code .num { color: #FFA657; }
+  .code .str { color: #A5D6FF; }
+
+  /* ── Callout ── */
+  .callout {
+    border-radius: var(--radius); padding: 20px 24px;
+    margin-top: 20px; font-size: 0.88rem; line-height: 1.8;
+  }
+  .callout strong { color: var(--text); }
+  .callout-blue {
+    background: var(--primary-bg);
+    border: 1px solid var(--primary-border);
+    color: #BAE6FD;
+  }
+  .callout-green {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    color: #A7F3D0;
+  }
+
+  /* ── Flow ── */
+  .flow {
+    display: flex; align-items: center; gap: 8px;
+    flex-wrap: wrap; margin-top: 16px;
+  }
+  .flow-node {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 16px;
+    font-size: 0.78rem; font-weight: 500; text-align: center;
+  }
+  .flow-node.hl {
+    background: var(--primary-bg);
+    border-color: var(--primary-border);
+    color: var(--primary);
+  }
+  .flow-arrow { color: var(--text-tertiary); font-size: 0.9rem; }
+
+  /* ── Images ── */
+  .img-frame {
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .img-frame img { display: block; width: 100%; }
+  .img-caption {
+    font-size: 0.75rem; color: var(--text-tertiary);
+    text-align: center; margin-top: 8px;
+  }
+
+  /* ── Before / After ── */
+  .ba-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    margin-top: 20px;
+  }
+  .ba-box {
+    border-radius: var(--radius); padding: 20px 24px;
+    font-size: 0.85rem; line-height: 1.8;
+  }
+  .ba-before {
+    background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.25); color: #FCA5A5;
+  }
+  .ba-after {
+    background: var(--green-bg); border: 1px solid var(--green-border); color: #A7F3D0;
+  }
+  .ba-box strong { font-weight: 700; }
+
+  /* ── Lesson ── */
+  .lesson {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+  }
+  .lesson h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; }
+  .lesson p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.8; }
+  .lesson-tag {
+    display: inline-block; padding: 2px 10px; border-radius: 6px;
+    font-size: 0.7rem; font-weight: 700; margin-bottom: 12px;
+  }
+  .lesson-tag.green { background: rgba(52,211,153,0.15); color: #34D399; }
+  .lesson-tag.orange { background: rgba(251,191,36,0.15); color: #FBBF24; }
+
+  /* ── Thank you ── */
+  .thankyou {
+    text-align: center; padding: 100px 40px 80px;
+    background: var(--bg-soft);
+  }
+  .thankyou h2 {
+    font-size: 2.4rem; font-weight: 900; margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .thankyou p { font-size: 1rem; color: var(--text-secondary); }
+  .thankyou .links {
+    margin-top: 24px; font-size: 0.88rem;
+    display: flex; gap: 32px; justify-content: center;
+    color: var(--text-tertiary);
+  }
+  .thankyou .links a { color: var(--primary); text-decoration: none; }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .grid-2, .grid-3, .ba-grid { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 2.6rem; }
+    .section { padding: 80px 20px 60px; }
+    nav { padding: 0 20px; }
+    .hero-meta { flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="brand">Savanna</span>
+  <a href="#overview">Overview</a>
+  <a href="#twin">Digital Twin</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#fms">FMS Server</a>
+  <a href="#pathfinding">Pathfinding</a>
+  <a href="#comm">Communication</a>
+  <a href="#performance">Performance</a>
+  <a href="#lessons">Lessons</a>
+</nav>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero">
+  <img src="포트폴리오이미지/그림1.png" alt="Savanna" class="hero-logo">
+  <h1><span>Savanna</span></h1>
+  <p class="hero-sub">스마트 물류 창고 다중 로봇 제어 시스템 &amp; 디지털 트윈</p>
+
+  <div class="hero-tags">
+    <span class="hero-tag">Rust (Tonic gRPC)</span>
+    <span class="hero-tag">Time-Space A*</span>
+    <span class="hero-tag">ROS 2 Humble</span>
+    <span class="hero-tag">Next.js 15</span>
+    <span class="hero-tag">PostgreSQL</span>
+    <span class="hero-tag">Unity Digital Twin</span>
+  </div>
+
+  <div class="hero-meta">
+    <div><strong>김연호</strong>FMS 서버 / 웹 대시보드 / ROS2 통신</div>
+    <div><strong>기간</strong>2026.02 ~ 2026.04 (7주)</div>
+    <div><strong>담당</strong>백엔드 / 통신 설계</div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ════════════ OVERVIEW ════════════ -->
+<div class="section" id="overview">
+  <div class="section-label">Project Overview</div>
+  <h2 class="section-title">최대 50대의 로봇을 충돌 없이 동시 운영하는 FMS</h2>
+  <div class="divider"></div>
+  <p class="section-desc">
+    물류 창고 환경에서 다수의 AMR이 주문을 수신하고, 물품을 피킹하여
+    드롭오프 구역으로 운반하는 전 과정을 자동화합니다.
+    FMS 서버가 경로 계획과 스케줄링을 총괄하며, gRPC 양방향 스트리밍으로 ROS 2 로봇과 실시간 통신합니다.
+  </p>
+
+  <div class="grid-2" style="margin-top:36px; align-items:center;">
+    <div>
+      <div class="img-frame">
+        <img src="포트폴리오이미지/웹에서의 다양한 로봇 상태.png" alt="웹 대시보드">
+      </div>
+      <div class="img-caption">웹 대시보드 — 로봇 상태 실시간 모니터링 (이동 / 회피 / 작업 / 충전 / 오류)</div>
+    </div>
+    <div>
+      <div class="grid-2" style="gap:16px;">
+        <div class="stat">
+          <div class="num">50</div>
+          <div class="unit">robots</div>
+          <div class="desc">최대 동시 운영 가능</div>
+        </div>
+        <div class="stat">
+          <div class="num">10 Hz</div>
+          <div class="unit">per robot</div>
+          <div class="desc">gRPC 상태 보고 주기</div>
+        </div>
+        <div class="stat">
+          <div class="num">0</div>
+          <div class="unit">collisions</div>
+          <div class="desc">Time-Space 예약 기반</div>
+        </div>
+        <div class="stat">
+          <div class="num">~2s</div>
+          <div class="unit">latency</div>
+          <div class="desc">주문 → 미션 배정 지연</div>
+        </div>
+      </div>
+
+      <div class="callout callout-blue" style="margin-top:20px;">
+        <strong>핵심 과제 :</strong>
+        20대 이상의 로봇이 좁은 복도를 공유하면서 선반 피킹 → 드롭오프를 수행할 때,
+        교착(deadlock)과 충돌을 원천 방지하면서 처리량(throughput)을 극대화해야 합니다.
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- ════════════ DIGITAL TWIN ════════════ -->
+<div class="section" id="twin">
+  <div class="section-label">Digital Twin &amp; Sensors</div>
+  <h2 class="section-title">Unity 디지털 트윈 + 실제 센서 시뮬레이션</h2>
+  <div class="divider"></div>
+  <p class="section-desc">
+    실제 물류 창고를 Unity로 1:1 재현한 디지털 트윈 환경에서,
+    각 로봇이 3D LiDAR, 카메라 등 실제 센서를 시뮬레이션하며
+    ROS 2를 통해 FMS 서버와 동일한 통신 프로토콜로 동작합니다.
+  </p>
+
+  <div class="grid-3" style="margin-top:32px;">
+    <div>
+      <div class="img-frame">
+        <img src="포트폴리오이미지/FMS2 (1).png" alt="디지털 트윈 전경">
+      </div>
+      <div class="img-caption">Unity 디지털 트윈 — 창고 전경 쿼터뷰</div>
+    </div>
+    <div>
+      <div class="img-frame">
+        <img src="포트폴리오이미지/3D라이다센서 Rviz 시각화.png" alt="RViz2 LiDAR">
+      </div>
+      <div class="img-caption">RViz2 — 3D LiDAR 포인트 클라우드 시각화</div>
+    </div>
+    <div>
+      <div class="img-frame">
+        <img src="포트폴리오이미지/robot_camera.jpg" alt="로봇 카메라">
+      </div>
+      <div class="img-caption">로봇 카메라 — ArUco 마커 기반 토트 인식</div>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top:24px;">
+    <div class="card">
+      <h4>Unity 디지털 트윈</h4>
+      <p>실제 창고 레이아웃을 Unity에 재현하여 로봇의 이동, 피킹, 충전 전 과정을 시각화합니다.
+      시뮬레이션 환경 최적화를 위해 선반 내 물품 물리 처리 비활성화, LOD 적용,
+      텍스처 압축 및 거리 기반 오브젝트 컬링을 적용했습니다.</p>
+    </div>
+    <div class="card">
+      <h4>센서 시뮬레이션</h4>
+      <p>각 로봇에 3D LiDAR, RGB 카메라 센서를 탑재하여 실제 로봇과 동일한 인식 파이프라인을 구현합니다.
+      카메라로 ArUco 마커를 인식하여 토트 위치를 검증하고,
+      LiDAR로 장애물 감지 및 회피를 수행합니다.</p>
+    </div>
+    <div class="card">
+      <h4>ROS 2 동일 프로토콜</h4>
+      <p>시뮬레이터 내 로봇과 실제 로봇이 동일한 ROS 2 토픽과 gRPC 프로토콜을 사용합니다.
+      FMS 서버 입장에서는 시뮬레이션과 실제 로봇의 구분 없이 동일하게 제어할 수 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:24px;">
+    <div>
+      <div class="img-frame">
+        <img src="포트폴리오이미지/로봇 차체.png" alt="로봇 차체" style="object-fit:contain; max-height:360px; width:100%; background:var(--bg-muted);">
+      </div>
+      <div class="img-caption">시뮬레이션 로봇 — 피킹 암 + 토트 적재부</div>
+    </div>
+    <div>
+      <div class="img-frame">
+        <img src="포트폴리오이미지/시뮬레이션환경 최적화.png" alt="시뮬레이션 최적화">
+      </div>
+      <div class="img-caption">시뮬레이션 환경 최적화 — LOD, 텍스처 압축, 물리 처리 최소화</div>
+    </div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- ════════════ ARCHITECTURE ════════════ -->
+<div class="section" id="architecture">
+  <div class="section-label">System Architecture</div>
+  <h2 class="section-title">이벤트 드리븐 아키텍처</h2>
+  <div class="divider"></div>
+  <p class="section-desc">
+    PostgreSQL pg_notify를 중심으로 주문 생성부터 미션 발급, 경로 계획,
+    로봇 제어, 완료 보고까지 전 과정이 비동기 파이프라인으로 연결됩니다.
+  </p>
+
+  <div style="margin-top:36px; background:#FFFFFF; border-radius:var(--radius-lg); padding:40px; border:1px solid var(--border);">
+    <img src="포트폴리오이미지/사바나 아키텍처.png" alt="시스템 아키텍처" style="width:100%; max-width:860px; display:block; margin:0 auto;">
+  </div>
+
+  <div class="grid-3" style="margin-top:32px;">
+    <div class="card">
+      <h4>FMS Server <span class="badge badge-rust">Rust</span></h4>
+      <p>Tonic gRPC 서버. 양방향 스트리밍으로 로봇 상태 수신 및 미션 명령 발급.
+      Time-Space A* 경로 계획, 예약 테이블 관리, 디스패치 스케줄링을 모두 단일 프로세스에서 처리.</p>
+    </div>
+    <div class="card">
+      <h4>Web Dashboard <span class="badge badge-ts">Next.js</span></h4>
+      <p>실시간 관제 대시보드. WebSocket으로 로봇 위치/상태를 즉시 반영.
+      음성 명령(STT) 및 음성 안내(TTS) 핸즈프리 인터페이스 내장.</p>
+    </div>
+    <div class="card">
+      <h4>ROS 2 + Unity <span class="badge badge-grpc">gRPC</span></h4>
+      <p>Docker 내 ROS 2 노드가 gRPC 클라이언트로 FMS 서버와 통신.
+      Unity 시뮬레이터가 물리 엔진과 디지털 트윈 시각화를 담당.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- ════════════ FMS SERVER ════════════ -->
+<div class="section" id="fms">
+  <div class="section-label">FMS Server — Core</div>
+  <h2 class="section-title">Rust 기반 고성능 Fleet Management</h2>
+  <div class="divider"></div>
+
+  <div class="grid-2" style="margin-top:32px;">
+    <!-- 스케줄러 -->
+    <div class="card">
+      <h4>스케줄러 — 반복 디스패치 <span class="badge badge-rust">Rust</span></h4>
+      <p>주문 API 수신 즉시, 대기 중인 모든 주문과 가용 로봇을 매칭하여 미션을 자동 배정합니다.</p>
+      <ul>
+        <li><strong>전수 매칭 루프</strong> — 대기 주문과 가용 로봇이 남아있는 한 반복 배정. 한 번에 하나가 아닌 "가능한 만큼 전부" 배정</li>
+        <li><strong>중복 배정 방지</strong> — 이미 미션이 할당된 로봇을 배정 대상에서 즉시 제외</li>
+        <li><strong>배터리 우선순위</strong> — 대기 중인 로봇 중 배터리 잔량이 가장 높은 순서로 배정</li>
+        <li><strong>상태 원자적 전환</strong> — 주문 상태를 대기 → 처리중으로 안전하게 전환, 동시 접근 경합 방지</li>
+      </ul>
+    </div>
+
+    <!-- 파이프라인 -->
+    <div class="card">
+      <h4>비동기 이벤트 파이프라인 <span class="badge badge-rust">Tokio</span></h4>
+      <p>주문 수신부터 미션 완료까지 전 과정이 비동기 파이프라인으로 연결됩니다.</p>
+
+      <div class="flow">
+        <div class="flow-node">주문 API<br><small>주문 수신</small></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-node hl">스케줄러<br><small>로봇 매칭</small></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-node">경로 계획<br><small>Time-Space A*</small></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-node">gRPC 전송<br><small>미션 명령</small></div>
+      </div>
+
+      <div class="flow" style="margin-top:8px;">
+        <div class="flow-node">미션 완료<br><small>로봇 대기 전환</small></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-node hl">스케줄러<br><small>재디스패치</small></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-node">다음 주문<br><small>즉시 배정</small></div>
+      </div>
+
+      <ul style="margin-top:16px;">
+        <li><strong>자동 재배정</strong> — 로봇이 미션을 마치고 대기 상태로 전환되는 즉시, 잔여 주문을 자동 배정</li>
+        <li><strong>논블로킹 처리</strong> — 경로 계획을 별도 비동기 태스크로 실행하여 상태 수신 스트림을 차단하지 않음</li>
+        <li><strong>이벤트 로그 버퍼링</strong> — 실시간 이벤트는 메모리에만 기록하고, 세션 종료 시 DB에 일괄 저장</li>
+      </ul>
+    </div>
+
+    <!-- In-Memory Cache -->
+    <div class="card">
+      <h4>In-Memory State Cache <span class="badge badge-rust">Tokio RwLock</span></h4>
+      <p>로봇 상태와 활성 미션을 메모리 캐시로 관리하여 DB 조회 없이 즉시 디스패치 판단이 가능합니다.</p>
+      <ul>
+        <li><strong>로봇 상태 캐시</strong> — 로봇별 마지막 수신 상태(위치, 배터리, 동작 상태)를 메모리에 유지</li>
+        <li><strong>미션 양방향 인덱스</strong> — 미션 ID ↔ 로봇 ID 양방향 조회 지원, O(1) 탐색</li>
+        <li><strong>상태 변화 감지</strong> — 이전 캐시와 비교하여 대기 전환, 웨이포인트 도달, 액션 결과 변경을 감지</li>
+        <li><strong>RwLock 동시성</strong> — 읽기 다수 / 쓰기 소수 패턴에 최적화된 비동기 락</li>
+      </ul>
+    </div>
+
+    <!-- 미션 빌더 -->
+    <div class="card">
+      <h4>미션 자동 생성 <span class="badge badge-rust">Rust</span></h4>
+      <p>주문의 품목 목록을 분석하여 최적 경로의 미션 노드 시퀀스를 자동으로 구성합니다.</p>
+      <ul>
+        <li><strong>좌표 매핑</strong> — 품목 → 선반 → 물리적 피킹 위치를 DB에서 조회하여 경로 목표점 결정</li>
+        <li><strong>경로 시퀀스</strong> — 이동 → 피킹 → 복귀 → ... → 드롭오프 → 충전 순서 자동 구성</li>
+        <li><strong>웨이포인트 압축</strong> — 직선 구간의 중간 노드를 제거하여 전송 데이터 최소화</li>
+        <li><strong>통로 복귀 보정</strong> — 피킹 후 선반 내부 좌표에서 통로 노드로 자동 복귀 처리</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- ════════════ PATHFINDING ════════════ -->
+<div class="section" id="pathfinding" style="background:var(--bg-soft);">
+  <div class="section-label">Pathfinding</div>
+  <h2 class="section-title">Time-Space A* 다중 로봇 경로 계획</h2>
+  <div class="divider"></div>
+
+  <div class="grid-2" style="margin-top:32px; align-items:start;">
+    <div>
+      <p class="section-desc">
+        일반적인 A*의 <strong>(node)</strong> 상태 공간을 <strong>(node, timestep)</strong>으로 확장하여,
+        시간 축에서의 충돌까지 고려하는 경로 탐색 알고리즘입니다.
+      </p>
+
+      <div class="callout callout-blue" style="margin-top:20px;">
+        <strong>핵심 아이디어 :</strong>
+        같은 노드라도 "언제" 지나가느냐에 따라 충돌 여부가 달라집니다.
+        예약 테이블에 기존 로봇들의 시간별 점유 정보를 등록하고,
+        새 로봇의 경로 탐색 시 충돌 시간대를 회피하거나 대기(wait)합니다.
+      </div>
+
+      <div class="callout callout-green" style="margin-top:20px;">
+        <strong>예약 테이블 구조 :</strong><br>
+        <strong>(노드 ID, 타임스텝) → 로봇 ID</strong> 로 매핑하여
+        특정 노드를 특정 시각에 어떤 로봇이 점유하는지 O(1)로 조회합니다.
+        역방향 인덱스(로봇 ID → 점유 셋)도 유지하여 미션 완료 시 일괄 해제가 가능합니다.
+      </div>
+
+      <div class="callout callout-blue" style="margin-top:12px;">
+        <strong>A* 상태 공간 확장 :</strong><br>
+        일반 A*의 상태가 <strong>(노드)</strong>인 반면, Time-Space A*는 <strong>(노드, 타임스텝)</strong>으로 확장됩니다.
+        유클리드 거리 / 로봇 속도(2.4 m/s)를 휴리스틱으로 사용하여 최적 경로를 탐색합니다.
+      </div>
+
+    </div>
+
+    <div>
+      <div class="img-frame">
+        <img src="포트폴리오이미지/로봇 경로 교착 상태 (노란색).png" alt="교착 상태">
+      </div>
+      <div class="img-caption">경로 교착 상태 발생 (노란색 경로)</div>
+
+      <div class="img-frame" style="margin-top:16px;">
+        <img src="포트폴리오이미지/로봇 경로 교착상태 해제.png" alt="교착 해제">
+      </div>
+      <div class="img-caption">대기 전략으로 교착 자동 해제</div>
+    </div>
+  </div>
+
+  <!-- 교착 상태 해제 전략 -->
+  <div class="card card-wide" style="margin-top:32px;">
+    <h4>교착 상태 자체 해결 전략</h4>
+    <p>
+      서버의 Time-Space A*가 충돌을 사전 방지하지만, 실제 운행 중 타이밍 오차 등으로
+      예상치 못한 교착이 발생할 수 있습니다.
+      이 경우 로봇이 자체적으로 교착을 감지하고 해결을 시도합니다.
+    </p>
+
+    <div class="flow" style="margin-top:16px;">
+      <div class="flow-node">교착 감지<br><small>경로 진행 불가</small></div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-node hl">대기 후 재탐색<br><small>5초 간격, 최대 3회</small></div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-node">자체 해제 성공<br><small>경로 진행 재개</small></div>
+    </div>
+
+    <div class="flow" style="margin-top:8px;">
+      <div class="flow-node">3회 초과<br><small>자체 해결 실패</small></div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-node" style="border-color:var(--red); color:var(--red);">에러 상태 전환<br><small>FMS 서버에 보고</small></div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-node hl">경로 재요청<br><small>서버에서 새 경로 생성</small></div>
+    </div>
+
+    <div class="ba-grid" style="margin-top:20px;">
+      <div class="ba-box ba-after">
+        <strong>1차 ~ 3차 : 로봇 자체 해결</strong><br>
+        5초 대기 후 주변 경로 재탐색을 시도합니다.
+        대부분의 일시적 교착은 다른 로봇이 이동하면서 자연스럽게 해소됩니다.
+      </div>
+      <div class="ba-box ba-before">
+        <strong>3회 실패 : 서버 경로 재생성</strong><br>
+        자체 해결이 불가능하면 에러 상태로 전환 후 FMS 서버에 보고합니다.
+        서버가 현재 시점 기준으로 새 경로를 생성하여 재발급합니다.
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- ════════════ COMMUNICATION ════════════ -->
+<div class="section" id="comm">
+  <div class="section-label">Communication Protocol</div>
+  <h2 class="section-title">gRPC 양방향 스트리밍 + ROS 2 브릿지</h2>
+  <div class="divider"></div>
+
+  <div class="grid-2" style="margin-top:32px;">
+    <div class="card">
+      <h4>Bidirectional gRPC Stream <span class="badge badge-grpc">Protobuf</span></h4>
+      <p>단일 RPC 연결로 로봇 상태 수신과 미션 명령 발신을 동시에 처리합니다.</p>
+      <ul>
+        <li><strong>상태 수신 (10Hz)</strong> — 위치(x,y), 방향, 배터리, 동작 상태, 미션 ID, 마지막 도달 웨이포인트</li>
+        <li><strong>미션 명령 발신</strong> — 미션 ID, 웨이포인트 시퀀스 (이동 / 피킹 / 드롭오프 / 충전)</li>
+        <li><strong>로봇별 명령 라우팅</strong> — 로봇 ID별 전용 채널을 맵으로 관리, 특정 로봇에 정확하게 명령 전달</li>
+        <li><strong>연결 생명주기 관리</strong> — 연결/해제 시 자동으로 라우팅 테이블 갱신</li>
+      </ul>
+      <div class="code"><span class="cm">// Protobuf 서비스 정의</span>
+<span class="kw">service</span> <span class="ty">FleetManagement</span> {
+  <span class="kw">rpc</span> <span class="fn">ControlStream</span>(
+    <span class="kw">stream</span> <span class="ty">RobotStatus</span>
+  ) <span class="kw">returns</span> (
+    <span class="kw">stream</span> <span class="ty">MissionCommand</span>
+  );
+}</div>
+    </div>
+
+    <div class="card">
+      <h4>ROS 2 Bridge <span class="badge badge-grpc">gRPC Client</span></h4>
+      <p>각 로봇은 Docker 컨테이너 내 ROS 2 노드로 실행되며,
+      fms_bridge 노드가 프로토콜을 변환합니다.</p>
+      <ul>
+        <li><strong>프로토콜 변환 브릿지</strong> — ROS 2 토픽 ↔ gRPC 스트림 간 양방향 메시지 변환</li>
+        <li><strong>10Hz 상태 발행</strong> — 로봇 상태 토픽을 gRPC 스트림으로 포워딩</li>
+        <li><strong>미션 수신</strong> — gRPC로 받은 미션 명령을 ROS 2 토픽으로 발행</li>
+        <li><strong>웨이포인트 피드백</strong> — 각 웨이포인트 도달 시 마지막 처리 노드 ID를 서버에 보고</li>
+      </ul>
+      <div class="img-frame" style="margin-top:16px;">
+        <img src="포트폴리오이미지/3D라이다센서 Rviz 시각화.png" alt="RViz2">
+      </div>
+      <div class="img-caption">RViz2 — 3D LiDAR 센서 시각화</div>
+    </div>
+
+    <!-- 상태 수신 파이프라인 -->
+    <div class="card card-wide">
+      <h4>상태 수신 처리 파이프라인 <span class="badge badge-rust">Tokio</span></h4>
+      <p>각 로봇 상태 메시지는 4단계 파이프라인을 거쳐 처리됩니다.</p>
+      <div class="flow" style="margin-top:12px;">
+        <div class="flow-node hl">이벤트 분류<br><small>상태 변화 감지</small></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-node">캐시 갱신<br><small>메모리 상태 반영</small></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-node">대기 전환 감지<br><small>스케줄러 트리거</small></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-node">WebSocket<br><small>실시간 전파</small></div>
+      </div>
+      <ul style="margin-top:14px;">
+        <li><strong>대기 전환 감지</strong> — 로봇이 미션을 마치고 대기 상태로 전환되는 순간 스케줄러 호출</li>
+        <li><strong>미션 해제 감지</strong> — 미션 ID가 비워진 순간을 추가 감지 (타이밍 이슈 보완)</li>
+        <li><strong>웨이포인트 도달 이벤트</strong> — 마지막 처리 노드 변경 감지 시 이벤트 로그에 기록</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- ════════════ PERFORMANCE ════════════ -->
+<div class="section" id="performance" style="background:var(--bg-soft);">
+  <div class="section-label">Performance</div>
+  <h2 class="section-title">성능 최적화</h2>
+  <div class="divider"></div>
+
+  <div class="grid-4" style="margin-top:32px;">
+    <div class="stat">
+      <div class="num">20+</div><div class="unit">robots</div>
+      <div class="desc">동시 미션 수행<br>(반복 디스패치)</div>
+    </div>
+    <div class="stat">
+      <div class="num">200</div><div class="unit">msg/s</div>
+      <div class="desc">초당 상태 수신<br>(20대 x 10Hz)</div>
+    </div>
+    <div class="stat">
+      <div class="num">0</div><div class="unit">DB writes</div>
+      <div class="desc">세션 중 이벤트 로그<br>(메모리 버퍼링)</div>
+    </div>
+    <div class="stat">
+      <div class="num">~80%</div><div class="unit">reduction</div>
+      <div class="desc">웨이포인트 압축률<br>(직선 구간 제거)</div>
+    </div>
+  </div>
+
+  <!-- 이벤트 버퍼링 -->
+  <div class="card card-wide" style="margin-top:32px;">
+    <h4>이벤트 로그 버퍼링 + Bulk INSERT <span class="badge badge-perf">핵심 최적화</span></h4>
+    <p>
+      20대 로봇이 10Hz로 상태를 보고하면 <strong>초당 200건</strong>의 상태 메시지가 유입됩니다.
+      매 메시지마다 DB에 쓰면 I/O 병목으로 경로 계획이 밀리고 전체 시스템이 지연됩니다.
+    </p>
+
+    <div class="flow" style="margin-top:16px;">
+      <div class="flow-node">상태 수신<br><small>10Hz x 20대</small></div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-node hl">메모리 버퍼<br><small>이벤트 축적</small></div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-node">세션 종료<br><small>버퍼 비우기</small></div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-node hl">Bulk INSERT<br><small>500건 단위</small></div>
+    </div>
+
+    <div class="ba-grid">
+      <div class="ba-box ba-before">
+        <strong>Before</strong><br>
+        매 이벤트마다 DB INSERT<br>
+        초당 200회 DB write, 경로 계획 지연 발생
+      </div>
+      <div class="ba-box ba-after">
+        <strong>After</strong><br>
+        메모리 버퍼 + 세션 종료 시 flush<br>
+        <strong>세션 중 DB write 0회</strong>, 종료 시 500건 단위 bulk INSERT
+      </div>
+    </div>
+
+    <ul style="margin-top:16px;">
+      <li><strong>실시간 기록</strong> — 이벤트 발생 시 메모리 버퍼에만 추가 (DB 접근 없음)</li>
+      <li><strong>일괄 저장</strong> — 세션 종료 시 버퍼의 소유권을 이전받아 500건 단위로 배치 INSERT</li>
+      <li><strong>미션 완료만 즉시 기록</strong> — 주문 추적에 필요한 미션 완료 이벤트만 실시간 DB 반영</li>
+    </ul>
+  </div>
+
+  <!-- 압축/예약 분리 -->
+  <div class="card card-wide" style="margin-top:24px;">
+    <h4>웨이포인트 압축 / 예약 분리 설계 <span class="badge badge-perf">네트워크 최적화</span></h4>
+    <p>
+      경로 탐색 결과의 <strong>전체 웨이포인트</strong>는 예약 테이블에 등록하여 충돌 안전성을 보장하고,
+      ROS 2로 전송하는 미션 노드는 <strong>방향 전환점만 압축</strong>하여 네트워크 페이로드를 절감합니다.
+    </p>
+
+    <div class="ba-grid">
+      <div class="ba-box ba-before" style="background:var(--primary-bg); border-color:var(--primary-border); color:var(--primary-light);">
+        <strong>예약 테이블 (충돌 회피)</strong><br>
+        원본 전체 경로를 예약에 등록<br>
+        직선 10개 노드 → 10개 전부 예약<br>
+        교차 노드의 1초 차이도 충돌 감지
+      </div>
+      <div class="ba-box ba-after">
+        <strong>gRPC 전송 (네트워크 효율)</strong><br>
+        외적(cross product)으로 직선 구간 중간점 제거<br>
+        직선 10개 노드 → 2개만 전송<br>
+        <strong>약 80% 페이로드 절감</strong>
+      </div>
+    </div>
+
+    <div class="callout callout-green" style="margin-top:16px;">
+      <strong>설계 판단 :</strong>
+      예약 테이블과 gRPC 전송을 분리하여,
+      충돌 회피의 정밀도(전체 경로)와 네트워크 효율(압축 경로)을 동시에 달성합니다.
+      압축은 전송 직전에만 적용되어 예약 로직에는 영향을 주지 않습니다.
+    </div>
+  </div>
+
+  <!-- 기존 동시성/최적화 -->
+  <div class="grid-2" style="margin-top:24px;">
+    <div class="card">
+      <h4>동시성 설계</h4>
+      <ul>
+        <li><strong>Tokio 비동기 런타임</strong> — 모든 I/O 논블로킹 처리</li>
+        <li><strong>RwLock 기반 캐시</strong> — 읽기 다수 / 쓰기 소수 패턴 최적화</li>
+        <li><strong>별도 태스크 분리</strong> — 대기 전환 감지 시 스케줄러를 별도 비동기 태스크로 실행</li>
+        <li><strong>전용 채널 라우팅</strong> — 로봇별 전용 채널로 명령을 정확하게 전달</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>추가 최적화</h4>
+      <ul>
+        <li><strong>체류 시간 차등</strong> — 선반 높이별 피킹 시간 (1층 35초 ~ 5층 51초)</li>
+        <li><strong>예약 해제</strong> — 로봇 ID 기반 일괄 해제, 로봇별 예약 셋으로 O(1) 조회</li>
+        <li><strong>고아 예약 정리</strong> — 미션 생성 실패 시 앞 구간 예약 누수 방지</li>
+        <li><strong>2초 주기 로그</strong> — 10Hz 상태를 2초마다만 출력, I/O 부하 절감</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- ════════════ LESSONS ════════════ -->
+<div class="section" id="lessons">
+  <div class="section-label">Lesson Learned</div>
+  <h2 class="section-title">프로젝트를 통해 배운 것들</h2>
+  <div class="divider"></div>
+
+  <div class="grid-3" style="margin-top:32px;">
+    <div class="lesson">
+      <span class="lesson-tag green">성과</span>
+      <h4>다중 로봇 디스패치의 함정</h4>
+      <p>
+        초기 단일 디스패치 방식에서 20대 중 5대만 동작하는 문제 발생.
+        <strong>반복 디스패치 루프</strong>로 가용 로봇과 대기 주문이 소진될 때까지
+        반복 배정하는 방식으로 해결. "한 번에 하나"가 아닌 "가능한 만큼 전부"가 정답이었습니다.
+      </p>
+    </div>
+    <div class="lesson">
+      <span class="lesson-tag green">성과</span>
+      <h4>시간-공간 분리의 위력</h4>
+      <p>
+        일반 A*로는 충돌을 사후 처리해야 하지만,
+        Time-Space A*는 탐색 시점에 충돌을 원천 차단합니다.
+        <strong>(노드, 타임스텝) → 로봇 ID</strong> 예약 구조로
+        교착 상태 없이 20대 이상 동시 운행을 달성했습니다.
+      </p>
+    </div>
+    <div class="lesson">
+      <span class="lesson-tag orange">개선</span>
+      <h4>물리 좌표 vs 그래프 좌표</h4>
+      <p>
+        피킹 목표가 선반 내부(토트 위치)인 반면,
+        경로 그래프 노드는 통로 위에만 존재.
+        이 불일치로 삼각형 경로가 생성되는 문제를
+        <strong>피킹 후 통로 복귀 노드</strong> 자동 삽입으로 해결했습니다.
+      </p>
+    </div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- ════════════ THANK YOU ════════════ -->
+<section class="thankyou">
+  <img src="포트폴리오이미지/로고 이미지.png" alt="Savanna" style="height:40px; margin-bottom:20px;">
+  <h2>Thank you</h2>
+  <p style="margin-top:8px;">
+    새로운 것을 개발하고, 코드 작성하는 걸 사랑하는 개발자<br>
+    <strong>김연호</strong>
+  </p>
+  <div class="links">
+    <span>roger345@naver.com</span>
+    <span>010-3324-8711</span>
+    <a href="https://github.com/Strangekim" target="_blank">github.com/Strangekim</a>
+  </div>
+  <div style="margin-top:32px; font-size:0.78rem; color:var(--text-tertiary);">2026</div>
+</section>
+
+</body>
+</html>
